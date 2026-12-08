@@ -1,0 +1,27 @@
+{
+  "mappings": [
+    {
+      "kind": "input",
+      "form": "example-form",
+      "field": "example-field",
+      "meaning": "Replace this example with a meaning supported by an authorized manual.",
+      "symbols": [],
+      "reading_routines": [],
+      "calculation_routines": [],
+      "source_citations": [],
+      "documentation_citations": [],
+      "status": "unknown",
+      "reviewer_notes": "Example only; this is not an SES mapping."
+    },
+    {
+      "kind": "output",
+      "quantity": "example-output",
+      "calculation_routines": [],
+      "reporting_routines": [],
+      "source_citations": [],
+      "documentation_citations": [],
+      "status": "unknown",
+      "reviewer_notes": "Example only; this is not an SES mapping."
+    }
+  ]
+}

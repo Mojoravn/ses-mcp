@@ -1,0 +1,15 @@
+{
+  "installation_dir": "SES Version 4.1",
+  "run_root": "runs",
+  "model_roots": ["SES Version 4.1/Samples"],
+  "third_party_dir": "SES Version 4.1/in and output",
+  "timeout_seconds": 300,
+  "fortran_source_roots": [],
+  "ses_documentation_roots": [],
+  "source_index_root": "runs/source-index",
+  "source_mapping_file": "examples/ses_source_mappings.example.json",
+  "source_max_file_bytes": 5000000,
+  "source_max_files": 10000,
+  "source_result_limit": 100
+}
+

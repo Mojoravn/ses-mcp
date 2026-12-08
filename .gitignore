@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+runs/
+tmp/
+*.PRN
+*.TMP
+*.RST
+local-config.json
+fortran-index-v1.json
+
+# Locally supplied proprietary SES distribution
+SES Version 4.1/
+

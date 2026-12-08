@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Modern browser input manager for SES 4.1 models">
+  <title>SES Input Studio</title>
+  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="fan-editor.css?v=1">
+  <link rel="stylesheet" href="impulse-editor.css?v=1">
+  <link rel="stylesheet" href="ec-zone-editor.css?v=1">
+  <link rel="stylesheet" href="forms.css?v=3">
+  <link rel="stylesheet" href="form1.css?v=6">
+  <link rel="stylesheet" href="form3.css?v=1">
+  <link rel="stylesheet" href="form6.css?v=1">
+  <link rel="stylesheet" href="form6-partial.css?v=1">
+  <style>.segment-title-row{grid-template-columns:100px 100px 1fr}.node-panels.single{grid-template-columns:minmax(280px,430px)}.node-diagram path.angle{stroke-width:2;stroke-dasharray:4 3}</style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">S</div>
+        <div><strong>SES Input Studio</strong><span>Model workspace</span></div>
+      </div>
+      <button class="project-switcher" type="button">
+        <span><small>Current project</small><strong>Untitled metro model</strong></span>
+        <span aria-hidden="true">⌄</span>
+      </button>
+      <nav aria-label="SES input forms">
+        <p class="nav-heading">Workspace</p>
+        <button class="nav-item active" data-view="overview"><span>⌂</span> Overview</button>
+        <button class="nav-item" data-view="sketch"><span>◇</span> Network sketch <em>4</em></button>
+        <p class="nav-heading">Input forms</p>
+        <button class="nav-item" data-view="form1"><span>01</span> General data <i class="status-dot warning"></i></button>
+        <button class="nav-item" data-form="2"><span>02</span> Sections <i class="status-dot"></i></button>
+        <button class="nav-item" data-form="3"><span>03</span> Line segments <i class="status-dot"></i></button>
+        <button class="nav-item" data-form="4"><span>04</span> Fire <i class="status-dot"></i></button>
+        <button class="nav-item" data-form="5"><span>05</span> Ventilation shafts <i class="status-dot"></i></button>
+        <button class="nav-item" data-form="6"><span>06</span> Nodes <i class="status-dot"></i></button>
+        <button class="nav-item" data-form="7"><span>07</span> Fan types <i class="status-dot"></i></button>
+        <button class="nav-item" data-form="8"><span>08</span> Train routes <i class="status-dot"></i></button>
+        <button class="nav-item" data-form="9"><span>09</span> Train types <i class="status-dot"></i></button>
+        <button class="nav-item" data-form="10"><span>10</span> Initial trains <i class="status-dot"></i></button>
+        <button class="nav-item" data-form="11"><span>11</span> EC zones <i class="status-dot"></i></button>
+        <button class="nav-item" data-form="12"><span>12</span> Print controls <i class="status-dot"></i></button>
+        <button class="nav-item" data-form="13"><span>13</span> Program control <i class="status-dot"></i></button>
+        <button class="nav-item" data-form="14"><span>14</span> Restart data <i class="status-dot"></i></button>
+      </nav>
+      <div class="sidebar-footer">
+        <span class="connection-dot"></span>
+        <span><strong>Local workspace</strong><small>SES backend planned</small></span>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Projects</span><b>/</b><strong>Untitled metro model</strong></div>
+        <div class="toolbar">
+          <div class="unit-toggle" role="group" aria-label="Display units">
+            <button type="button" data-unit="SI" class="active">SI</button>
+            <button type="button" data-unit="IP">Imperial</button>
+          </div>
+          <button class="button secondary" id="importButton" type="button">Import .inp</button>
+          <button class="button primary" id="validateButton" type="button">Validate model</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="view active" id="overviewView">
+          <div class="page-heading">
+            <div><span class="eyebrow">SES 4.1 INPUT MANAGER</span><h1>Build the network. Trust the input.</h1><p>Edit, check and understand a complete SES model from one workspace.</p></div>
+            <button class="button primary" data-open-view="sketch">Open network sketch →</button>
+          </div>
+          <div class="metrics">
+            <article><span class="metric-icon cyan">◇</span><div><small>Network</small><strong>4 nodes</strong><p>3 line sections · 1 shaft</p></div></article>
+            <article><span class="metric-icon violet">≋</span><div><small>Input progress</small><strong>12%</strong><p>1 of 8 groups started</p></div></article>
+            <article><span class="metric-icon amber">!</span><div><small>Model checks</small><strong id="issueCount">3 issues</strong><p>Review before export</p></div></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel network-card">
+              <div class="panel-heading"><div><span class="eyebrow">NETWORK PREVIEW</span><h2>Schematic model</h2></div><button class="text-button" data-open-view="sketch">Edit sketch</button></div>
+              <div class="mini-network" aria-label="Schematic preview of tunnel network">
+                <svg viewBox="0 0 700 260" role="img">
+                  <defs><linearGradient id="track" x1="0" x2="1"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#818cf8"/></linearGradient></defs>
+                  <path d="M82 172 C190 172 210 84 330 84 S470 172 605 172" fill="none" stroke="url(#track)" stroke-width="6"/>
+                  <path d="M330 84 L330 34" fill="none" stroke="#f59e0b" stroke-width="5"/>
+                  <g class="network-node"><circle cx="82" cy="172" r="13"/><circle cx="330" cy="84" r="13"/><circle cx="605" cy="172" r="13"/><circle cx="330" cy="34" r="10"/></g>
+                  <g class="network-label"><text x="55" y="208">Portal A</text><text x="300" y="122">Station 01</text><text x="578" y="208">Portal B</text><text x="350" y="39">Shaft 01</text></g>
+                </svg>
+              </div>
+              <div class="legend"><span><i class="line cyan"></i>Line section</span><span><i class="line amber"></i>Vent shaft</span><span><i class="node"></i>Node</span></div>
+            </article>
+            <article class="panel readiness-card">
+              <div class="panel-heading"><div><span class="eyebrow">MODEL READINESS</span><h2>Before first run</h2></div><strong class="score">12%</strong></div>
+              <div class="progress"><span style="width:12%"></span></div>
+              <ul class="check-list">
+                <li class="done"><span>✓</span><div><strong>Network started</strong><small>Basic topology exists</small></div></li>
+                <li><span>1</span><div><strong>Complete general data</strong><small>3 required values missing</small></div><button data-open-view="form1">Open</button></li>
+                <li><span>2</span><div><strong>Define section geometry</strong><small>Lengths and cross-sections</small></div></li>
+                <li><span>3</span><div><strong>Configure simulation</strong><small>Timestep and duration</small></div></li>
+              </ul>
+            </article>
+          </div>
+          <article class="panel issue-panel">
+            <div class="panel-heading"><div><span class="eyebrow">ATTENTION NEEDED</span><h2>Validation issues</h2></div><button class="text-button" id="reviewIssues">Review all</button></div>
+            <div id="issueRows"></div>
+          </article>
+        </section>
+
+        <section class="view" id="form1View">
+          <div class="page-heading compact"><div><span class="eyebrow">FORM 1</span><h1>General project data</h1><p>Project identity, design conditions and model options.</p></div><span class="save-state">● Changes saved locally</span></div>
+          <div class="form-layout">
+            <form class="panel form-card" id="generalForm" novalidate>
+              <fieldset><legend>Project identity</legend><p>Used in the SES input header and generated reports.</p>
+                <label class="wide"><span>System identification and title <b>*</b></span><textarea name="systemId" maxlength="1619" rows="5" placeholder="System identification followed by optional title lines"></textarea><small>Form 1A: one system ID plus up to 19 title lines; maximum 80 characters per line</small></label>
+                <div class="field-row three">
+                  <label><span>Design hour</span><input name="designHour" type="time" min="00:00" max="23:59" step="60" value="17:00"></label>
+                  <label><span>Design month</span><select name="designMonth"><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7" selected>July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select></label>
+                  <label><span>Design year</span><input name="designYear" type="number" min="1900" max="2200" value="2026"></label>
+                </div>
+              </fieldset>
+              <fieldset><legend>Design Hour Weather Data</legend><p>Ambient conditions at the selected design hour.</p>
+                <div class="field-row three">
+                  <label><span>Dry-bulb temperature <b>*</b></span><div class="input-unit"><input name="dryBulb" inputmode="decimal"><i data-unit-label="temperature">°C</i></div><small class="error"></small></label>
+                  <label><span>Wet-bulb temperature <b>*</b></span><div class="input-unit"><input name="wetBulb" inputmode="decimal"><i data-unit-label="temperature">°C</i></div><small class="error"></small></label>
+                  <label><span>Barometric pressure <b>*</b></span><div class="input-unit"><input name="pressure" inputmode="decimal"><i data-unit-label="pressure">kPa</i></div><small class="error"></small></label>
+                </div>
+              </fieldset>
+              <fieldset><legend>Daily Weather Data</legend><p>Morning and evening ambient conditions defining the daily weather cycle.</p>
+                <div class="field-row four">
+                  <label><span>Morning dry-bulb</span><div class="input-unit"><input name="morningDryBulb" inputmode="decimal"><i data-unit-label="temperature">°C</i></div></label>
+                  <label><span>Morning wet-bulb</span><div class="input-unit"><input name="morningWetBulb" inputmode="decimal"><i data-unit-label="temperature">°C</i></div></label>
+                  <label><span>Evening dry-bulb</span><div class="input-unit"><input name="eveningDryBulb" inputmode="decimal"><i data-unit-label="temperature">°C</i></div></label>
+                  <label><span>Evening wet-bulb</span><div class="input-unit"><input name="eveningWetBulb" inputmode="decimal"><i data-unit-label="temperature">°C</i></div></label>
+                </div>
+              </fieldset>
+              <fieldset><legend>Annual Weather Data</legend><p>Annual temperature-cycle input used by SES.</p>
+                <label><span>Amplitude of annual temperature fluctuation</span><div class="input-unit compact-unit"><input name="annualTemperatureAmplitude" inputmode="decimal"><i data-unit-label="temperatureDelta">°C</i></div></label>
+              </fieldset>
+              <fieldset><legend>Trackway Exhaust System</legend><p>Percentage of train heat captured by the TES and its maximum operating speed.</p>
+                <div class="tes-grid">
+                  <span></span><strong>Moving train</strong><strong>Stopped train</strong>
+                  <span>Propulsion and braking</span><div class="input-unit"><input name="tesPropulsionMoving" inputmode="decimal"><i>%</i></div><div class="input-unit"><input name="tesPropulsionStopped" inputmode="decimal"><i>%</i></div>
+                  <span>Auxiliaries and passengers</span><div class="input-unit"><input name="tesAuxMoving" inputmode="decimal"><i>%</i></div><div class="input-unit"><input name="tesAuxStopped" inputmode="decimal"><i>%</i></div>
+                </div>
+                <label class="tes-speed"><span>Maximum train speed at which TES operates</span><div class="input-unit compact-unit"><input name="tesMaximumSpeed" inputmode="decimal"><i data-unit-label="speed">km/h</i></div></label>
+              </fieldset>
+              <fieldset><legend>Simulation and output controls</legend><p>Legacy Form 1C calculation, display, error and output options.</p>
+                <div class="field-row three">
+                  <label><span>Train Performance Option</span><select name="trainPerformanceOption"><option value="1">1 - Implicit performance</option><option value="2">2 - Explicit, calculated heat</option><option value="3">3 - Explicit, input heat</option></select></label>
+                  <label><span>Temperature / Humidity Option</span><select name="temperatureHumidityOption"><option value="0">0 - Bypass</option><option value="1">1 - Calculate humidity</option><option value="2">2 - Include evaporation</option></select></label>
+                  <label><span>Humidity Display Option</span><select name="humidityDisplayOption"><option value="1">1 - Humidity ratio</option><option value="2">2 - Wet-bulb temperature</option><option value="3">3 - Relative humidity</option></select></label>
+                  <label><span>EC Load Evaluation Option</span><select name="ecLoadOption"><option value="0">0 - None</option><option value="1">1 - Sensible</option><option value="2">2 - Sensible and latent</option></select></label>
+                  <label><span>Heat Sink Summary Print Option</span><select name="heatSinkPrintOption"><option value="0">0 - None</option><option value="1">1 - Summary</option><option value="2">2 - Detailed</option></select></label>
+                  <label><span>Supplementary Output Option</span><select name="supplementaryOutput"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+                  <label><span>Allowable Simulation Errors</span><input name="allowableSimulationErrors" type="number" min="0" step="1"></label>
+                  <label><span>Allowable Input Errors</span><input name="allowableInputErrors" type="number" min="0" step="1"></label>
+                </div>
+              </fieldset>
+              <fieldset><legend>Initialization and fan controls</legend><p>Legacy Form 1E fan, initialization-file and record-count controls.</p>
+                <div class="field-row three">
+                  <label><span>Fan Stopping / Windmilling Option</span><select name="fanStoppingOption"><option value="0">0 - Stop</option><option value="1">1 - Windmill</option></select></label>
+                  <label><span>Write Initialization File</span><select name="writeInitialization"><option value="0">0 - No</option><option value="1">1 - Yes</option></select></label>
+                  <label><span>Read Initialization File</span><select name="readInitialization"><option value="0">0 - No</option><option value="1">1 - Yes</option></select></label>
+                  <label class="wide"><span>Initialization File Name</span><input name="initializationFileName" type="text"></label>
+                </div>
+              </fieldset>
+              <fieldset><legend>Fire, heat-sink and special-system controls</legend><p>Legacy Forms 1G–1H global values and record counts.</p>
+                <div class="field-row three">
+                  <label><span>Average Patron Weight</span><div class="input-unit"><input name="averagePatronWeight" inputmode="decimal"><i data-unit-label="mass">kg</i></div></label>
+                  <label><span>Fire Simulation Option</span><select name="fireSimulationOption"><option value="0">0 - Disabled</option><option value="1">1 - Enabled</option></select></label>
+                  <label><span>Effective Emissivity</span><input name="effectiveEmissivity" type="number" min="0" max="1" step="any"></label>
+                  <label><span>Heat-sink Calculation Years</span><input name="heatSinkYears" type="number" min="0" step="1"></label>
+                  <label><span>Heat-sink Attenuation Factor</span><input name="heatSinkAttenuation" type="number" step="any"></label>
+                  <label><span>Night Cooling Option</span><select name="nightCoolingOption"><option value="0">0 - Disabled</option><option value="1">1 - Enabled</option></select></label>
+                  <label><span>Number of Cooling Pipes</span><input name="coolingPipeCount" type="number" min="0" step="1"></label>
+                </div>
+              </fieldset>
+              <fieldset><legend>Model options</legend><p>Controls which SES calculations and related forms are active.</p>
+                <div class="option-grid">
+                  <label><input type="checkbox" name="trainPerformance" checked><span><strong>Train performance</strong><small>Enable train motion and performance</small></span></label>
+                  <label><input type="checkbox" name="heatSink" checked><span><strong>Heat-sink calculations</strong><small>Enable wall transient calculations</small></span></label>
+                  <label><input type="checkbox" name="humidity"><span><strong>Humidity calculations</strong><small>Enable latent heat and humidity</small></span></label>
+                  <label><input type="checkbox" name="environmentalControl"><span><strong>Environmental control</strong><small>Enable EC zone calculations</small></span></label>
+                </div>
+              </fieldset>
+              <div class="form-actions"><span id="formSummary">3 required fields remaining</span><button class="button primary" type="submit">Check Form 1</button></div>
+            </form>
+            <aside class="panel help-card"><span class="eyebrow">CONTEXT HELP</span><h3 id="helpTitle">General data</h3><p id="helpText">Complete the project identity and design-day ambient conditions. Validation runs as you type.</p><hr><h4>Unit handling</h4><p>Switching units changes displayed values and labels. Canonical values are retained to prevent conversion drift.</p><div class="source-note"><strong>Reference sources</strong><span>SES Input Manager 4.1</span><span>Next-In 4.3 workbook</span></div></aside>
+          </div>
+        </section>
+
+        <section class="view" id="sketchView">
+          <div class="page-heading compact"><div><span class="eyebrow">NETWORK SKETCH</span><h1>Model topology</h1><p>Create the schematic first; connected objects will drive SES sections and nodes.</p></div><div class="sketch-actions"><button class="button secondary" id="fitSketch">Fit view</button><button class="button primary" id="addNode">+ Add node</button></div></div>
+          <div class="sketch-layout">
+            <aside class="panel palette"><span class="eyebrow">OBJECTS</span><button data-tool="select" class="active">↖ <span><strong>Select</strong><small>Inspect and move</small></span></button><button data-tool="node">○ <span><strong>Node</strong><small>Portal or junction</small></span></button><button data-tool="section">⌁ <span><strong>Line section</strong><small>Connect two nodes</small></span></button><button data-tool="shaft">↥ <span><strong>Vent shaft</strong><small>Surface connection</small></span></button><div class="palette-tip">Tip: select a node to edit its name and type.</div></aside>
+            <article class="panel canvas-panel">
+              <div class="canvas-toolbar"><span><b>Untitled metro model</b> · Schematic</span><span>100%</span></div>
+              <div id="sketchCanvas" class="sketch-canvas" tabindex="0" aria-label="Interactive SES network sketch"></div>
+              <div class="canvas-status"><span><i class="connection-dot"></i>4 nodes · 3 sections · 1 shaft</span><span>Grid 20 m · Snap on</span></div>
+            </article>
+            <aside class="panel properties"><span class="eyebrow">PROPERTIES</span><div id="propertiesEmpty"><h3>Nothing selected</h3><p>Select an object in the sketch to inspect its SES properties.</p></div><div id="propertiesForm" hidden><label><span>Name</span><input id="objectName"></label><label><span>Node type</span><select id="objectType"><option>Portal</option><option>Internal junction</option><option>Station</option><option>Surface node</option></select></label><label><span>SES identifier</span><input id="objectId" readonly></label><button class="button secondary full" id="deleteObject">Delete object</button></div></aside>
+          </div>
+        </section>
+
+        <section class="view" id="genericView">
+          <div class="page-heading compact">
+            <div><span class="eyebrow" id="genericEyebrow">FORM</span><h1 id="genericTitle">Input form</h1><p id="genericDescription"></p></div>
+            <div class="sketch-actions"><span class="save-state">● Changes saved locally</span><button class="button primary" id="addRecord">+ Add record</button></div>
+          </div>
+          <div class="form-workspace">
+            <div id="formSections"></div>
+            <aside class="panel form-index"><span class="eyebrow">FORM CONTENTS</span><div id="formSectionIndex"></div><hr><strong>Source mapping</strong><p id="formSourceMapping"></p><button class="button secondary full" id="checkCurrentForm">Check this form</button></aside>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <input id="fileInput" type="file" accept=".inp,.txt" hidden>
+  <script src="conversions.js?v=4"></script>
+  <script src="form-catalog.js?v=4"></script>
+  <script src="input-parser.js?v=5"></script>
+  <script src="app.js?v=4"></script>
+</body>
+</html>
